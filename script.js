@@ -78,21 +78,7 @@ fetch("livres.json")
         return acc;
       }, {});
 
-      new Chart(canvasMois.getContext("2d"), {
-        type: "line",
-        data: {
-          labels: Object.keys(ventesParMois),
-          datasets: [{
-            label: "Ventes par mois",
-            data: Object.values(ventesParMois),
-            borderColor: "#212529",
-            backgroundColor: "rgba(33, 37, 41, 0.1)",
-            fill: true,
-            tension: 0.2
-          }]
-        },
-        options: { responsive: true, plugins: { legend: { display: false } } }
-      });
+     
     }
 
 
