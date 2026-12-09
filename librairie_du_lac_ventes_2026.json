@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "mois": "janvier",
+    "categorie": "Romans",
+    "montant": 4200
+  },
+  {
+    "id": 2,
+    "mois": "janvier",
+    "categorie": "BD",
+    "montant": 900
+  },
+  {
+    "id": 3,
+    "mois": "janvier",
+    "categorie": "Jeunesse",
+    "montant": 2500
+  },
+  {
+    "id": 4,
+    "mois": "janvier",
+    "categorie": "Papeterie",
+    "montant": 900
+  },
+  {
+    "id": 5,
+    "mois": "février",
+    "categorie": "Romans",
+    "montant": 1600
+  },
+  {
+    "id": 6,
+    "mois": "février",
+    "categorie": "BD",
+    "montant": 950
+  },
+  {
+    "id": 7,
+    "mois": "février",
+    "categorie": "Jeunesse",
+    "montant": 1400
+  },
+  {
+    "id": 8,
+    "mois": "février",
+    "categorie": "Papeterie",
+    "montant": 550
+  },
+  {
+    "id": 9,
+    "mois": "mars",
+    "categorie": "Romans",
+    "montant": 4100
+  },
+  {
+    "id": 10,
+    "mois": "mars",
+    "categorie": "BD",
+    "montant": 2000
+  },
+  {
+    "id": 11,
+    "mois": "mars",
+    "categorie": "Jeunesse",
+    "montant": 2400
+  },
+  {
+    "id": 12,
+    "mois": "mars",
+    "categorie": "Papeterie",
+    "montant": 1000
+  },
+  {
+    "id": 13,
+    "mois": "avril",
+    "categorie": "Romans",
+    "montant": 3900
+  },
+  {
+    "id": 14,
+    "mois": "avril",
+    "categorie": "BD",
+    "montant": 2200
+  },
+  {
+    "id": 15,
+    "mois": "avril",
+    "categorie": "Jeunesse",
+    "montant": 2300
+  },
+  {
+    "id": 16,
+    "mois": "avril",
+    "categorie": "Papeterie",
+    "montant": 900
+  },
+  {
+    "id": 17,
+    "mois": "mai",
+    "categorie": "Romans",
+    "montant": 3800
+  },
+  {
+    "id": 18,
+    "mois": "mai",
+    "categorie": "BD",
+    "montant": 2400
+  },
+  {
+    "id": 19,
+    "mois": "mai",
+    "categorie": "Jeunesse",
+    "montant": 2600
+  },
+  {
+    "id": 20,
+    "mois": "mai",
+    "categorie": "Papeterie",
+    "montant": 1000
+  },
+  {
+    "id": 21,
+    "mois": "juin",
+    "categorie": "Romans",
+    "montant": 3700
+  },
+  {
+    "id": 22,
+    "mois": "juin",
+    "categorie": "BD",
+    "montant": 2600
+  },
+  {
+    "id": 23,
+    "mois": "juin",
+    "categorie": "Jeunesse",
+    "montant": 2200
+  },
+  {
+    "id": 24,
+    "mois": "juin",
+    "categorie": "Papeterie",
+    "montant": 1100
+  },
+  {
+    "id": 25,
+    "mois": "juillet",
+    "categorie": "Romans",
+    "montant": 3900
+  },
+  {
+    "id": 26,
+    "mois": "juillet",
+    "categorie": "BD",
+    "montant": 2900
+  },
+  {
+    "id": 27,
+    "mois": "juillet",
+    "categorie": "Jeunesse",
+    "montant": 2800
+  },
+  {
+    "id": 28,
+    "mois": "juillet",
+    "categorie": "Papeterie",
+    "montant": 1500
+  },
+  {
+    "id": 29,
+    "mois": "août",
+    "categorie": "Romans",
+    "montant": 3600
+  },
+  {
+    "id": 30,
+    "mois": "août",
+    "categorie": "BD",
+    "montant": 3100
+  },
+  {
+    "id": 31,
+    "mois": "août",
+    "categorie": "Jeunesse",
+    "montant": 2700
+  },
+  {
+    "id": 32,
+    "mois": "août",
+    "categorie": "Papeterie",
+    "montant": 2600
+  },
+  {
+    "id": 33,
+    "mois": "septembre",
+    "categorie": "Romans",
+    "montant": 3400
+  },
+  {
+    "id": 34,
+    "mois": "septembre",
+    "categorie": "BD",
+    "montant": 3500
+  },
+  {
+    "id": 35,
+    "mois": "septembre",
+    "categorie": "Jeunesse",
+    "montant": 2400
+  },
+  {
+    "id": 36,
+    "mois": "septembre",
+    "categorie": "Papeterie",
+    "montant": 2400
+  },
+  {
+    "id": 37,
+    "mois": "octobre",
+    "categorie": "Romans",
+    "montant": 3300
+  },
+  {
+    "id": 38,
+    "mois": "octobre",
+    "categorie": "BD",
+    "montant": 3700
+  },
+  {
+    "id": 39,
+    "mois": "octobre",
+    "categorie": "Jeunesse",
+    "montant": 2600
+  },
+  {
+    "id": 40,
+    "mois": "octobre",
+    "categorie": "Papeterie",
+    "montant": 1000
+  },
+  {
+    "id": 41,
+    "mois": "novembre",
+    "categorie": "Romans",
+    "montant": 3500
+  },
+  {
+    "id": 42,
+    "mois": "novembre",
+    "categorie": "BD",
+    "montant": 3900
+  },
+  {
+    "id": 43,
+    "mois": "novembre",
+    "categorie": "Jeunesse",
+    "montant": 2900
+  },
+  {
+    "id": 44,
+    "mois": "novembre",
+    "categorie": "Papeterie",
+    "montant": 900
+  },
+  {
+    "id": 45,
+    "mois": "décembre",
+    "categorie": "Romans",
+    "montant": 5200
+  },
+  {
+    "id": 46,
+    "mois": "décembre",
+    "categorie": "BD",
+    "montant": 5600
+  },
+  {
+    "id": 47,
+    "mois": "décembre",
+    "categorie": "Jeunesse",
+    "montant": 4800
+  },
+  {
+    "id": 48,
+    "mois": "décembre",
+    "categorie": "Papeterie",
+    "montant": 1300
+  }
+]

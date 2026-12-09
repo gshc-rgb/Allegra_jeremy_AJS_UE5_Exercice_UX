@@ -1,17 +1,12 @@
 "use strict";
 
+
 fetch("livres.json")
-  .then(function (reponse) {
-    return reponse.json();
+  .then(function (response) {
+    return response.json();
   })
   .then(function (data) {
     console.table(data);
-
-    const elVentes = document.getElementById("total-ventes");
-    if (elVentes) {
-      const totalVentes = data.reduce((acc, livre) => acc + (livre.prix || livre.ventes || 0), 0);
-      elVentes.textContent = totalVentes.toLocaleString()+ "CHF";
-    }
 
     const elLivres = document.getElementById("total-livres");
     if (elLivres) {
@@ -20,14 +15,17 @@ fetch("livres.json")
 
     const elCategories = document.getElementById("total-categories");
     if (elCategories) {
-      const categoriesUniques = [...new Set(data.map(livre => livre.genre || livre.categorie))];
-      elCategories.textContent = categoriesUniques.length;
+      const categoriesUniques = new Set(
+        data.map(function (livre) {
+          return livre.genre || livre.categorie;
+        })
+      );
+      elCategories.textContent = categoriesUniques.size;
     }
-
 
     const liste = document.getElementById("liste");
     if (liste) {
-      let ancienneListe = data;
+      const ancienneListe = data;
 
       function afficherLivres(listeDeLivres) {
         liste.innerHTML = "";
@@ -35,72 +33,144 @@ fetch("livres.json")
           const carte = document.createElement("div");
           carte.className = "card mb-2";
           carte.innerHTML = `
-            <div class="card-body">
-              <h5 class="card-title">${livre.titre}</h5>
-              <p class="card-text">${livre.annee || ''} · ${livre.genre || ''} · ${livre.pages || ''} pages</p>
-            </div>
-          `;
+              <div class="card-body">
+                <h5 class="card-title">${livre.titre}</h5>
+                <p class="card-text">${livre.annee} - ${livre.genre} - ${livre.pages} pages</p>
+              </div>
+            `;
           liste.appendChild(carte);
         }
       }
 
-      // Affichage initial de tous les livres
       afficherLivres(data);
 
-      // Gestion des boutons de filtres
       const boutonRomant = document.getElementById("btn-romant");
       const boutonRetour = document.getElementById("btn-retour");
       const boutonPlus = document.getElementById("btn-plus");
 
-      const livre300page = data.filter(livre => livre.pages > 300);
-      const romant = data.filter(livre => livre.genre === "Roman");
+      const livre300page = data.filter(function (livre) {
+        return livre.pages > 300;
+      });
+      const romant = data.filter(function (livre) {
+        return livre.genre === "Romans";
+      });
 
       if (boutonRomant) {
-        boutonRomant.addEventListener("click", () => afficherLivres(romant));
+        boutonRomant.addEventListener("click", function () {
+          afficherLivres(romant);
+        });
       }
       if (boutonRetour) {
-        boutonRetour.addEventListener("click", () => afficherLivres(ancienneListe));
+        boutonRetour.addEventListener("click", function () {
+          afficherLivres(ancienneListe);
+        });
       }
       if (boutonPlus) {
-        boutonPlus.addEventListener("click", () => afficherLivres(livre300page));
+        boutonPlus.addEventListener("click", function () {
+          afficherLivres(livre300page);
+        });
       }
     }
+  });
 
+
+fetch("librairie_du_lac_ventes_2026.json")
+  .then(function (response) {
+    return response.json();
+  })
+  .then(function (dataVentes) {
+    const elVentes = document.getElementById("total-ventes");
+    if (elVentes) {
+      let totalVentes = 0;
+      for (let i = 0; i < dataVentes.length; i++) {
+        totalVentes += dataVentes[i].montant;
+      }
+      elVentes.textContent = totalVentes.toLocaleString("fr-CH", {
+        style: "currency",
+        currency: "CHF",
+      });
+    }
 
     const graph1 = document.getElementById("graphique");
-    new Chart(graph1, {
-      type: "bar"
-      ,
-      data: {
-        labels: ["Janvier"
-          ,
-          "Février"
-          ,
-          "Mars"
-          ,
-          "Avril"  
-          ,
-          "Mai",      
-          "Juin" 
-           ,
-          "Juillet"
-           ,
-          "Août"
-           ,
-          "Septembre"
-           ,
-          "Ocotbre"
-           ,
-          "Novembre"
-           ,
-          "Décembre"
-        ],
-        datasets: [{
-          label: "Vente par mois"
-          ,
-          data: [8500, 4500, 2500, 9500,5415,244,8148,447,489,2002,2002,2002],
-        }],
-      },
-    });
-  })
-  
+    const graphiqueCategorie = document.getElementById("graphiqueCategorie");
+
+    if (graph1) {
+      const moisLabels = [
+        "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+        "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+      ];
+
+      const ventesParMois = totauxParMois(dataVentes);
+      const donneesGraphique = [];
+
+      for (let i = 0; i < moisLabels.length; i++) {
+        const moisMinuscule = moisLabels[i].toLowerCase();
+        donneesGraphique.push(ventesParMois[moisMinuscule] || 0);
+      }
+
+
+      new Chart(graph1, {
+        type: "bar",
+        data: {
+          labels: moisLabels,
+          datasets: [
+            {
+              label: "Ventes par mois (CHF)",
+              data: donneesGraphique,
+            },
+          ],
+        },
+      });
+    }
+
+    if (graphiqueCategorie) {
+      const categorieLabels = ["Jeunesse", "Papeterie", "Romans", "BD"];
+      const totauxCategories = totauxMontantsParCategorie(dataVentes);
+      const donneesGraphique2 = [];
+
+      for (let i = 0; i < categorieLabels.length; i++) {
+        const cle = categorieLabels[i].toLowerCase().trim();
+        donneesGraphique2.push(totauxCategories[cle] || 0);
+      }
+
+      new Chart(graphiqueCategorie, {
+        type: "pie",
+        data: {
+          labels: categorieLabels,
+          datasets: [
+            {
+              label: "Ventes par catégorie (CHF)",
+              data: donneesGraphique2,
+            },
+          ],
+        },
+      });
+    }
+
+    function totauxMontantsParCategorie(ventes) {
+      const totaux = {};
+
+      for (const vente of ventes) {
+        if (!vente.categorie) continue;
+        const cle = vente.categorie.toLowerCase().trim();
+        if (!totaux[cle]) {
+          totaux[cle] = 0;
+        }
+        totaux[cle] += vente.montant;
+      }
+
+      return totaux;
+    }
+  });
+
+function totauxParMois(ventes) {
+  const totaux = {};
+  for (let i = 0; i < ventes.length; i++) {
+    const vente = ventes[i];
+    if (!totaux[vente.mois]) {
+      totaux[vente.mois] = 0;
+    }
+    totaux[vente.mois] += vente.montant;
+  }
+  return totaux;
+}
