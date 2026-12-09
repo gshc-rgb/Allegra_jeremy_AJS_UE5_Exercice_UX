@@ -7,11 +7,10 @@ fetch("livres.json")
   .then(function (data) {
     console.table(data);
 
-    // --- 1. MISE À JOUR DES CARTES MÉTRIQUES (si elles existent sur la page) ---
     const elVentes = document.getElementById("total-ventes");
     if (elVentes) {
       const totalVentes = data.reduce((acc, livre) => acc + (livre.prix || livre.ventes || 0), 0);
-      elVentes.textContent = `${totalVentes.toLocaleString()} CHF`;
+      elVentes.textContent = totalVentes.toLocaleString()+ "CHF";
     }
 
     const elLivres = document.getElementById("total-livres");
@@ -26,7 +25,6 @@ fetch("livres.json")
     }
 
 
-    // --- 2. AFFICHAGE DE LA LISTE DES LIVRES ET FILTRES (si la zone de liste existe) ---
     const liste = document.getElementById("liste");
     if (liste) {
       let ancienneListe = data;
@@ -69,19 +67,40 @@ fetch("livres.json")
     }
 
 
-    // --- 3. GRAPHIQUES CHART.JS (si les canvas existent sur la page) ---
-    const canvasMois = document.getElementById("graphique-mois");
-    if (canvasMois) {
-      const ventesParMois = data.reduce((acc, livre) => {
-        const mois = livre.date ? livre.date.slice(0, 7) : "Inconnu";
-        acc[mois] = (acc[mois] || 0) + (livre.prix || livre.ventes || 1);
-        return acc;
-      }, {});
-
-     
-    }
-
-
-
+    const graph1 = document.getElementById("graphique");
+    new Chart(graph1, {
+      type: "bar"
+      ,
+      data: {
+        labels: ["Janvier"
+          ,
+          "Février"
+          ,
+          "Mars"
+          ,
+          "Avril"  
+          ,
+          "Mai",      
+          "Juin" 
+           ,
+          "Juillet"
+           ,
+          "Août"
+           ,
+          "Septembre"
+           ,
+          "Ocotbre"
+           ,
+          "Novembre"
+           ,
+          "Décembre"
+        ],
+        datasets: [{
+          label: "Vente par mois"
+          ,
+          data: [8500, 4500, 2500, 9500,5415,244,8148,447,489,2002,2002,2002],
+        }],
+      },
+    });
   })
-  .catch(error => console.error("Erreur lors du chargement des données :", error));
+  
